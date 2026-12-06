@@ -12,7 +12,7 @@ import { scanForPatterns } from "./patterns.js";
 import { buildDiff, formatDiffForPrompt } from "./diff.js";
 
 const SCAN_TIMEOUT_MS = Number(process.env.SCAN_TIMEOUT_MS ?? "120000");
-const GEMINI_MODEL = "gemini-2.0-flash";
+const GEMINI_MODEL = "gemini-1.5-flash";
 
 function loadGeminiKeys(): string[] {
   const keys: string[] = [];
