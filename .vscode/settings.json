@@ -1,0 +1,19 @@
+{
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/contracts/out/**": true,
+    "**/contracts/cache/**": true,
+    "**/frontend/dist/**": true,
+    "**/frontend/node_modules/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/contracts/out": true,
+    "**/contracts/cache": true,
+    "**/frontend/dist": true
+  },
+  "files.exclude": {
+    "**/contracts/out": true,
+    "**/contracts/cache": true
+  }
+}

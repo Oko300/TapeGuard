@@ -1,0 +1,33 @@
+{
+  "name": "tapeguard",
+  "version": "0.1.0",
+  "description": "Pending site updates with multi-verifier AI scanning for TapeOut DeWEB on X Layer",
+  "type": "module",
+  "scripts": {
+    "verifier": "tsx verifier/src/index.ts",
+    "enable": "tsx scripts/enable.ts",
+    "submit": "tsx scripts/submit.ts",
+    "status": "tsx scripts/status.ts",
+    "notify": "tsx scripts/notify-reject.ts",
+    "forge:build": "cd contracts && forge build",
+    "forge:test": "cd contracts && forge test -vv",
+    "forge:deploy": "cd contracts && forge script script/Deploy.s.sol:Deploy --rpc-url https://rpc.xlayer.tech --broadcast --chain 196"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^2.4.0",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "ethers": "^6.13.0",
+    "tapekit": "git+https://github.com/TapeOutProtocol/TapeKit.git#main",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

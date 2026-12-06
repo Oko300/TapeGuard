@@ -1,0 +1,41 @@
+services:
+  # Public dashboard (static Vite build)
+  - type: web
+    name: tapeguard-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # Verifier node (long-running + health on PORT)
+  - type: web
+    name: tapeguard-verifier
+    runtime: node
+    rootDir: verifier
+    plan: free
+    buildCommand: npm install
+    startCommand: npx tsx src/index.ts
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: XLAYER_RPC
+        sync: false
+      - key: CHAIN_ID
+        value: "1952"
+      - key: PENDING_GUARD
+        sync: false
+      - key: VERIFIER_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SCAN_TIMEOUT_MS
+        value: "120000"
