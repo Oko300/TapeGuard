@@ -100,7 +100,7 @@ export default function App() {
           {wallet.address ? (
             <>
               <div>
-                <div style={{ fontSize:'0.72rem', color:'#64748b' }}>Connected — X Layer Testnet (195)</div>
+                <div style={{ fontSize:'0.72rem', color:'#64748b' }}>Connected — X Layer Testnet (1952)</div>
                 <div style={{ fontSize:'0.85rem', color:'#10b981', fontWeight:600 }}>{wallet.address.slice(0,6)}…{wallet.address.slice(-4)}</div>
               </div>
               <button onClick={wallet.disconnect} style={{ background:'transparent', border:'1px solid #334155', color:'#94a3b8', borderRadius:8, padding:'0.4rem 1rem', cursor:'pointer', fontSize:'0.82rem' }}>Disconnect</button>
@@ -140,7 +140,7 @@ export default function App() {
             <div style={{ marginTop:'1rem', background:'#1e293b', borderRadius:8, padding:'0.9rem', fontSize:'0.82rem', color:'#94a3b8', lineHeight:1.9 }}>
               <b style={{color:'#f8fafc'}}>How to test:</b>
               <ol style={{ marginTop:'0.5rem', paddingLeft:'1.2rem' }}>
-                <li>Connect your MetaMask wallet (X Layer Testnet, chain 195)</li>
+                <li>Connect MetaMask on X Layer Testnet (chain 1952). Approve any MetaMask site warning once (new Render domain).</li>
                 <li>Go to <b style={{color:'#f8fafc'}}>Submit Update</b> tab → submit a pending site update</li>
                 <li>Go to <b style={{color:'#f8fafc'}}>Check Update</b> tab → enter the Pending ID to see the verdict</li>
                 <li>The AI verifier node watches on-chain and posts approve/reject automatically</li>
