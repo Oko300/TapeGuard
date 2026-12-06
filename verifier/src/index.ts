@@ -97,8 +97,12 @@ async function main() {
     console.error("Set VERIFIER_KEY");
     process.exit(1);
   }
-  if (!process.env.GEMINI_API_KEY && !process.env.ANTHROPIC_API_KEY) {
-    console.error("Set GEMINI_API_KEY (preferred) or ANTHROPIC_API_KEY");
+  const hasGemini =
+    process.env.GEMINI_API_KEY ||
+    process.env.GEMINI_API_KEY_1 ||
+    process.env.GEMINI_API_KEYS;
+  if (!hasGemini && !process.env.ANTHROPIC_API_KEY) {
+    console.error("Set GEMINI_API_KEY or GEMINI_API_KEY_1 / GEMINI_API_KEYS");
     process.exit(1);
   }
 
